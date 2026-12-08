@@ -1,0 +1,262 @@
+
+/* Basic page settings */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  color: white;
+  font-size: 12px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 180px;
+  min-height: 100vh;
+  background: #31556b;
+  padding: 30px 17px;
+}
+
+/* Filters heading */
+.filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #9bb2c0;
+}
+
+.filter-heading h2 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.filter-heading button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* Filter sections */
+.filter-section {
+  width: 100%;
+  padding: 17px 0;
+  border-bottom: 1px solid #9bb2c0;
+}
+
+.filter-section h3 {
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+/* Availability count */
+#selectedCount {
+  margin: 0 0 8px;
+  color: #dce7ee;
+}
+
+/* Availability checkboxes */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* Transparent checkbox */
+.checkbox-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+
+  background-color: transparent;
+  border: 1px solid #dce7ee;
+  border-radius: 2px;
+
+  cursor: pointer;
+  position: relative;
+}
+
+/* Selected checkbox */
+.checkbox-label input[type="checkbox"]:checked {
+  background-color: transparent;
+  border-color: #ffffff;
+}
+
+/* White checkmark */
+.checkbox-label input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+
+  left: 3px;
+  top: 0px;
+
+  width: 4px;
+  height: 8px;
+
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+
+  transform: rotate(45deg);
+}
+
+/* Checkbox keyboard focus */
+.checkbox-label input[type="checkbox"]:focus-visible {
+  outline: 3px solid #ffb973;
+  outline-offset: 3px;
+}
+
+/* Price labels */
+.filter-section > label:not(.visually-hidden) {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+/* Price input rows */
+.price-input {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.price-input span {
+  flex-shrink: 0;
+  width: 7px;
+  font-size: 12px;
+}
+
+/* Price input fields */
+.price-input input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 5px 8px;
+  border: 1px solid #b9c8d2;
+  border-radius: 4px;
+  background: white;
+  color: #222222;
+  font-size: 12px;
+}
+
+/* Apply and Reset buttons */
+.price-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.price-buttons button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+  border: 1px solid #b9c8d2;
+  border-radius: 2px;
+}
+
+/* Apply button */
+.apply-button {
+  background: #31556b;
+  color: white;
+}
+
+/* Reset button */
+.reset-button {
+  background: transparent;
+  color: white;
+}
+
+/* Error message */
+.error-message {
+  color: #ffffff;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 8px 0;
+}
+
+/* Invalid price field */
+.price-input input[aria-invalid="true"] {
+  border: 2px solid #ffdc73;
+}
+
+/* Confirmation message */
+#filterStatus {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+/* Sort heading */
+.sort-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.sort-heading h3 {
+  margin: 0;
+}
+
+.sort-heading span {
+  font-size: 10px;
+}
+
+/* Sort dropdown */
+#sortProducts {
+  width: 100%;
+  margin-top: 8px;
+  padding: 5px;
+  background: #31556b;
+  color: white;
+  border: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Keyboard focus */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffb973;
+  outline-offset: 3px;
+}
+
+/* Hide labels visually but keep them available to screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    max-width: 320px;
+  }
+}

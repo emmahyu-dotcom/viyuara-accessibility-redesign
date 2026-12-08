@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Viyaura Accessible Filter</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Filter sidebar -->
+  <aside class="sidebar" aria-label="Product filters">
+
+    <!-- Filters heading -->
+    <div class="filter-heading">
+      <h2>Filters:</h2>
+
+      <button id="resetAll" type="button">
+        Reset
+      </button>
+    </div>
+
+    <!-- Availability -->
+    <section class="filter-section">
+
+      <h3>Availability</h3>
+
+      <p id="selectedCount" aria-live="polite">
+        0 selected
+      </p>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="inStock">
+        In stock (260)
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="outOfStock">
+        Out of stock (5)
+      </label>
+
+    </section>
+
+    <!-- Price -->
+    <section class="filter-section">
+
+      <h3>Price</h3>
+
+      <!-- Minimum price -->
+      <label for="minPrice">
+        Minimum price in USD
+      </label>
+
+      <div class="price-input">
+        <span aria-hidden="true">$</span>
+
+        <input
+          type="text"
+          id="minPrice"
+          inputmode="decimal"
+          value="0.00"
+          aria-label="Minimum price in US dollars"
+          aria-describedby="priceError"
+        >
+      </div>
+
+      <!-- Maximum price -->
+      <label for="maxPrice">
+        Maximum price in USD
+      </label>
+
+      <div class="price-input">
+        <span aria-hidden="true">$</span>
+
+        <input
+          type="text"
+          id="maxPrice"
+          inputmode="decimal"
+          value="150.00"
+          aria-label="Maximum price in US dollars"
+          aria-describedby="priceError"
+        >
+      </div>
+
+      <!-- Error message -->
+      <p
+        id="priceError"
+        class="error-message"
+        role="alert"
+        aria-atomic="true"
+      ></p>
+
+      <!-- Apply and Reset -->
+      <div class="price-buttons">
+
+        <button
+          class="apply-button"
+          id="applyFilters"
+          type="button"
+        >
+          Apply
+        </button>
+
+        <button
+          class="reset-button"
+          id="resetPrice"
+          type="button"
+        >
+          Reset
+        </button>
+
+      </div>
+
+      <!-- Confirmation message -->
+      <p
+        id="filterStatus"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+
+    </section>
+
+    <!-- Sort -->
+    <section class="filter-section">
+
+      <div class="sort-heading">
+        <h3>Sort by</h3>
+        <span>260 products</span>
+      </div>
+
+      <label for="sortProducts" class="visually-hidden">
+        Sort products
+      </label>
+
+      <select id="sortProducts">
+        <option value="best">Best selling</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+
+    </section>
+
+  </aside>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
